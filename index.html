@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💘 A Very Important Question</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 320px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 14px 26px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #yes:hover {
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: #e0e0e0;
+      color: #333;
+      position: relative;
+    }
+
+    .success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .success h1 {
+      font-size: 28px;
+      color: #ff4d6d;
+    }
+
+    .heart {
+      font-size: 50px;
+      animation: pop 0.8s infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Choose wisely…</p>
+
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 😐</button>
+  </div>
+
+  <div class="card success" id="success">
+    <div class="heart">💘</div>
+    <h1>I knew it! Next Up You Me and Aujla. PS, Gulwani ki batti gul kardena.</h1>
+    <p>I was yours only.  😌</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const success = document.getElementById("success");
+
+    const guiltTexts = [
+      "No 😐",
+      "Are you sure?",
+      "Think again 😢",
+      "That hurt…",
+      "Wow 🥺",
+      "You’re cold 💔"
+    ];
+
+    let clicks = 0;
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    noBtn.addEventListener("click", () => {
+      clicks++;
+      noBtn.textContent = guiltTexts[clicks] || "💀";
+      noBtn.style.transform = `scale(${Math.max(0.4, 1 - clicks * 0.1)})`;
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      card.style.display = "none";
+      success.style.display = "flex";
+      startConfetti();
+    });
+
+    /* Simple confetti */
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = Array.from({ length: 150 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 2,
+      d: Math.random() * 1 + 1
+    }));
+
+    function startConfetti() {
+      setInterval(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach(c => {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsl(${Math.random() * 360}, 100%, 70%)`;
+          ctx.fill();
+          c.y += c.d;
+          if (c.y > canvas.height) c.y = 0;
+        });
+      }, 16);
+    }
+  </script>
+
+</body>
+</html>
